@@ -11,10 +11,7 @@ use std::os::raw::{c_int, c_uint};
 
 pub const CARD_W: f32 = 250.0;
 pub const CARD_H: f32 = 375.0;
-// Fork: airier grid for a more minimalist Modern layout. +6px over upstream's 30.0 — small enough
-// to leave every pitch formula below (which is written in terms of CARD_H, not GAP) unaffected,
-// but visible on a 10-foot TV. Revert to 30.0 to match upstream pixel-for-pixel.
-pub const GAP: f32 = 36.0;
+pub const GAP: f32 = 30.0;
 /// **The safe area's LEFT/RIGHT keep-out — 5% of [`SCR_W`], and the reason it is 96 rather than 90.**
 ///
 /// A television overscans: the panel shows less than the frame it is handed, by a margin the set
