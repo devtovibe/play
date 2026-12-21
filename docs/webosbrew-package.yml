@@ -1,0 +1,17 @@
+# Homebrew Channel listing template for OTTPlay's stable webOS package.
+# Submit only after a qualified stable IPK and its matching manifest are in a
+# public GitHub Release; see docs/ott-native-delivery.md.
+title: OTTPlay
+iconUri: https://raw.githubusercontent.com/open-ott-play/ottplay-lg/main/pkg/icon160.png
+detailIconUri: https://raw.githubusercontent.com/open-ott-play/ottplay-lg/main/pkg/icon320.png
+manifestUrl: https://github.com/open-ott-play/ottplay-lg/releases/latest/download/com.openottplay.player.native.manifest.json
+category: multimedia
+pool: main
+shortDescription: Native video player for LG webOS
+description: |
+  OTTPlay is an open-source native video player for LG webOS. It provides
+  fullscreen playback, channel and video lists, favorites, and remote-control
+  playback actions. Configure your own provider profiles and media sources in
+  the app. No media files or provider subscriptions are included.
+
+  Source code: https://github.com/open-ott-play/ottplay-lg

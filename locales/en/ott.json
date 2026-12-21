@@ -1,0 +1,318 @@
+{
+  "ott.brand": {
+    "value": "OTTPlay",
+    "description": "Application brand in the native OTT catalogue header. Keep the brand unchanged."
+  },
+  "ott.intro": {
+    "value": "Providers, profiles and Favorites",
+    "description": "Introduction to the native OTT catalogue while its first snapshot loads."
+  },
+  "ott.browse": {
+    "value": "Browse",
+    "description": "Heading of the native OTT navigation section."
+  },
+  "ott.providers": {
+    "value": "Providers",
+    "description": "Native OTT navigation action: choose a provider type."
+  },
+  "ott.profiles": {
+    "value": "Profiles",
+    "description": "Native OTT navigation action: choose a saved provider profile."
+  },
+  "ott.categories": {
+    "value": "Categories",
+    "description": "Native OTT navigation action: choose a content category."
+  },
+  "ott.favorites": {
+    "value": "Favorites",
+    "description": "Native OTT navigation action: open the shared Favorites list."
+  },
+  "ott.description": {
+    "value": "Description",
+    "description": "Native OTT action opening the selected media item’s complete description."
+  },
+  "ott.value": {
+    "value": "Value",
+    "description": "Native OTT setting editor section heading."
+  },
+  "ott.value_empty": {
+    "value": "Enter…",
+    "description": "Native OTT setting editor button when the value is empty. Selecting it opens text entry."
+  },
+  "ott.save": {
+    "value": "Save",
+    "description": "Native OTT setting editor action committing the draft."
+  },
+  "ott.editor_help": {
+    "value": "Select the value to edit it. Save applies the change; Cancel keeps the previous value.",
+    "description": "Native OTT setting editor instructions. Save commits the draft; Cancel discards it."
+  },
+  "ott.channel_list": {
+    "value": "Channel list",
+    "description": "Back breadcrumb from the native OTT complete description to the channel list."
+  },
+  "ott.read_hint": {
+    "value": "Up / Down to read · Back to return",
+    "description": "Native OTT description reader hint. Up and Down scroll; Back returns to the channel list."
+  },
+  "ott.favorite_hint": {
+    "value": "Hold OK: Favorite",
+    "description": "Native OTT channel hint. Holding OK adds or removes the selected item from Favorites."
+  },
+  "ott.description_hint": {
+    "value": "Right: full description · Hold OK: Favorite",
+    "description": "Native OTT channel hint. Right opens the complete description; holding OK toggles Favorites."
+  },
+  "ott.standby": {
+    "value": "Standby",
+    "description": "Native application standby overlay. A key press or click wakes the player."
+  },
+  "ott.search": {
+    "value": "Search",
+    "description": "Native OTT search editor heading and action applying the temporary query."
+  },
+  "ott.search_this_list": {
+    "value": "Search this list",
+    "description": "Native OTT action searching only the currently loaded list, not external catalogues."
+  },
+  "ott.search_help": {
+    "value": "Enter a title to filter this list. An empty search shows the entire current list; Cancel keeps the previous search.",
+    "description": "Search applies only to the current profile, folder and category. Cancel preserves the committed query."
+  },
+  "ott.search_pending": {
+    "value": "Searching this list…",
+    "description": "Native OTT status while applying a list search."
+  },
+  "ott.search_empty": {
+    "value": "Title…",
+    "description": "Empty search value: clearing the query shows the entire current list, retaining its profile, folder and category."
+  },
+  "ott.search_favorites": {
+    "value": "Search favorites",
+    "description": "Search action and editor title for the global Favorites list."
+  },
+  "ott.search_empty_favorites": {
+    "value": "Favorites…",
+    "description": "Empty search value for Favorites; clearing the query shows all favorites without changing the active source."
+  },
+  "ott.search_help_favorites": {
+    "value": "Enter a title to filter favorites. An empty search shows all favorites; Cancel keeps the previous search.",
+    "description": "Search instructions scoped to Favorites. Cancel preserves its previous query."
+  },
+  "ott.search_scope_title": {
+    "value": "Search: {scope}",
+    "description": "Search action and editor title. Scope is the unchanged current profile/folder and optional category name.",
+    "args": {
+      "scope": "str"
+    }
+  },
+  "ott.favorite_add": {
+    "value": "Add to Favorites",
+    "description": "Native OTT action toggling the selected item in the shared Favorites list."
+  },
+  "ott.favorite_remove": {
+    "value": "Remove from Favorites",
+    "description": "Native OTT action toggling the selected item in the shared Favorites list."
+  },
+  "ott.loaded_count": {
+    "value": "Loaded: {loaded}",
+    "description": "Native OTT catalogue progress. A total appears only when the backend knows it.",
+    "args": {
+      "loaded": "i64"
+    }
+  },
+  "ott.loaded_total": {
+    "value": "Loaded: {loaded} / {total}",
+    "description": "Native OTT catalogue progress. A total appears only when the backend knows it.",
+    "args": {
+      "loaded": "i64",
+      "total": "i64"
+    }
+  },
+  "ott.cards_hint": {
+    "value": "Browse: details and Favorites",
+    "description": "Hint below selected native catalogue card. Browse opens details and Favorites actions."
+  },
+  "ott.guide": {
+    "value": "Programme guide",
+    "description": "Native programme guide or reminder UI: guide."
+  },
+  "ott.guide_watch_archive": {
+    "value": "Watch archive",
+    "description": "Native programme guide or reminder UI: guide watch archive."
+  },
+  "ott.guide_watch_live": {
+    "value": "Watch live",
+    "description": "Native programme guide or reminder UI: guide watch live."
+  },
+  "ott.guide_previous_day": {
+    "value": "Previous day",
+    "description": "Native programme guide or reminder UI: guide previous day."
+  },
+  "ott.guide_today": {
+    "value": "Today",
+    "description": "Native programme guide or reminder UI: guide today."
+  },
+  "ott.guide_next_day": {
+    "value": "Next day",
+    "description": "Native programme guide or reminder UI: guide next day."
+  },
+  "ott.guide_source_changed": {
+    "value": "Source changed. Reopen the guide.",
+    "description": "Native programme guide or reminder UI: guide source changed."
+  },
+  "ott.guide_loading": {
+    "value": "Loading programme guide…",
+    "description": "Native programme guide or reminder UI: guide loading."
+  },
+  "ott.guide_empty": {
+    "value": "No programmes available for this interval.",
+    "description": "Native programme guide or reminder UI: guide empty."
+  },
+  "ott.guide_short": {
+    "value": "This source supplies only a short programme guide.",
+    "description": "Native programme guide or reminder UI: guide short."
+  },
+  "ott.guide_current_next": {
+    "value": "Now and next",
+    "description": "Native programme guide or reminder UI: guide current next."
+  },
+  "ott.reminder_add": {
+    "value": "Add reminder",
+    "description": "Native programme guide or reminder UI: reminder add."
+  },
+  "ott.reminder_remove": {
+    "value": "Remove reminder",
+    "description": "Native programme guide or reminder UI: reminder remove."
+  },
+  "ott.reminder_title": {
+    "value": "Programme reminder",
+    "description": "Native programme guide or reminder UI: reminder title."
+  },
+  "ott.reminder_switch": {
+    "value": "Watch now",
+    "description": "Native programme guide or reminder UI: reminder switch."
+  },
+  "ott.reminder_starting": {
+    "value": "This programme is starting now.",
+    "description": "Native programme guide or reminder UI: reminder starting."
+  },
+  "ott.reminder_soon": {
+    "value": "Starts in {minutes} min.",
+    "description": "Native programme guide or reminder UI: reminder soon.",
+    "args": {
+      "minutes": "i64"
+    }
+  },
+  "ott.favorite_added": {
+    "value": "Added to Favorites",
+    "description": "Native fullscreen Favorites update result; success appears only after durable save."
+  },
+  "ott.favorite_removed": {
+    "value": "Removed from Favorites",
+    "description": "Native fullscreen Favorites update result; success appears only after durable save."
+  },
+  "ott.favorite_update_failed": {
+    "value": "Favorites could not be updated",
+    "description": "Native fullscreen Favorites update result; success appears only after durable save."
+  },
+  "ott.input_keyboard_hint": {
+    "value": "OK · Edit",
+    "description": "Hint inside a visible text-entry field: OK opens the on-screen keyboard."
+  },
+  "ott.input_hidden_hint": {
+    "value": "Hidden · OK",
+    "description": "Hint inside a populated protected text-entry field. Never contains the secret value."
+  },
+  "ott.home_network.title": {
+    "translate": false,
+    "value": "Home & network",
+    "description": "Shared Classic and Modern Settings action opening the optional OTT Home companion app."
+  },
+  "ott.home_network.detail": {
+    "translate": false,
+    "value": "Open the separately installed OTT Home app",
+    "description": "Optional companion application; no Home Assistant credentials are stored by the native player."
+  },
+  "ott.home_network.busy": {
+    "translate": false,
+    "value": "A Home launch request is already in progress",
+    "description": "No automatic retry is performed while the earlier platform request is unresolved."
+  },
+  "ott.home_network.opening": {
+    "translate": false,
+    "value": "Requesting OTT Home…",
+    "description": "One launch request is in progress; foreground display is not confirmed."
+  },
+  "ott.home_network.requested": {
+    "translate": false,
+    "value": "The TV accepted the request to open OTT Home.",
+    "description": "Acknowledgment of the launch request from the platform."
+  },
+  "ott.home_network.rejected": {
+    "translate": false,
+    "value": "OTT Home launch rejected. Check that the companion app is installed.",
+    "description": "Platform explicitly rejected the request. The optional companion must be installed separately."
+  },
+  "ott.home_network.unavailable": {
+    "translate": false,
+    "value": "OTT Home is unavailable in the current context",
+    "description": "No platform acceptance is available; source/owner, kiosk, background state or platform support may prevent this action."
+  },
+  "ott.menu_row_audio": {
+    "value": "Switch sound track",
+    "description": "Row description in the original player's screen menu."
+  },
+  "ott.menu_row_subtitles": {
+    "value": "Switch subtitle",
+    "description": "Row description in the original player's screen menu."
+  },
+  "ott.menu_row_pause": {
+    "value": "Pause or resume playback",
+    "description": "Row description in the original player's screen menu."
+  },
+  "ott.menu_row_live": {
+    "value": "Restart the stream or return to live",
+    "description": "Row description in the original player's screen menu."
+  },
+  "ott.menu_row_categories": {
+    "value": "Category selection",
+    "description": "Row description in the original player's screen menu."
+  },
+  "ott.menu_row_guide": {
+    "value": "Show EPG and archive for the channel",
+    "description": "Row description in the original player's screen menu."
+  },
+  "ott.menu_row_records": {
+    "value": "Show the channel's archive records",
+    "description": "Row description in the original player's screen menu."
+  },
+  "ott.menu_row_description": {
+    "value": "Show the description of the playing programme",
+    "description": "Row description in the original player's screen menu."
+  },
+  "ott.menu_row_favorites": {
+    "value": "Favorite lists",
+    "description": "Row description in the original player's screen menu."
+  },
+  "ott.menu_row_catalog": {
+    "value": "Return to the channel list",
+    "description": "Row description in the original player's screen menu."
+  },
+  "ott.menu_row_settings": {
+    "value": "Player settings",
+    "description": "Row description in the original player's screen menu."
+  },
+  "ott.menu_row_previous_channel": {
+    "value": "Return to the previous channel",
+    "description": "Row in the original player's screen menu."
+  },
+  "ott.menu_row_exit_player": {
+    "value": "Exit player",
+    "description": "Row in the original player's screen menu."
+  },
+  "ott.menu_row_full_screen": {
+    "value": "Full screen",
+    "description": "Row in the original player's screen menu."
+  }
+}

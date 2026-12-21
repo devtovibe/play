@@ -1,0 +1,84 @@
+name: Build OTTPlay webOS IPK
+
+# Manual trigger only — this is a dev/fork pipeline, not the upstream release-gated
+# native-release-pipeline.yml (that one only runs for a frozen, approved release plan on main).
+on:
+  workflow_dispatch:
+    inputs:
+      flavor:
+        description: "FLAVOR to build (stable = com.openottplay.player.native, debug = …debug, nightly = …nightly)"
+        required: true
+        default: stable
+        type: choice
+        options: [stable, debug, nightly]
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipk:
+    name: Build Rust binary + pack IPK (ares-package)
+    # ARM/webOS NDK build needs an arm64 Linux (or macOS) HOST — GitHub's hosted arm64 runner,
+    # per docs/building.md. Unlike a locked-down sandbox, this runner has a normal internet
+    # connection, so rustup / crates.io / the webOS NDK release / savannah.gnu.org (freetype)
+    # all resolve here with no extra setup.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        uses: ./.github/actions/apt-install
+        with:
+          packages: build-essential pkg-config cmake libclang-18-dev clang git python3
+
+      # Reads rust-modules/rust-toolchain.toml, installs exactly the pinned channel
+      # (clippy + rustfmt + the ARMv7 rust-std) and exports RUST_TOOLCHAIN.
+      - name: Install pinned Rust toolchain
+        uses: ./.github/actions/rust-toolchain
+
+      # Downloads + unpacks the webosbrew native-toolchain buildroot SDK and exposes its
+      # path as steps.sdk.outputs.sdk-dir (same action the repo's own ARM CI job uses).
+      - name: Install webOS NDK
+        id: sdk
+        uses: ./.github/actions/webos-ndk
+
+      - name: Set up Node (for ares-cli)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install ares-package (webOS CLI)
+        run: npm install -g @webosose/ares-cli
+
+      # Builds pkg/plxnative (+ pkg/plxnative-storage) through the project's own Makefile —
+      # i.e. the real cross-compile (Rust + the private libass/font facade + sentry-native),
+      # exactly as `make` does locally. We deliberately stop BEFORE `make ipk`: that target
+      # calls ci/mkipk.py, their own reproducible-packaging script. Per this repo's own
+      # ci/mkipk.py docstring they avoid ares-package specifically because two runs of the
+      # same input give different ipk hashes — noted here for the record, not a blocker:
+      # it's requested on purpose for this fork's pipeline.
+      - name: Build ARM binary (make)
+        env:
+          WEBOS_SDK: ${{ steps.sdk.outputs.sdk-dir }}
+          FLAVOR: ${{ inputs.flavor }}
+          RELEASE: "1"
+          PLX_MIN_FREE_MB: "0"   # hosted runner disk is ephemeral; skip the local disk-budget gate
+        run: make FLAVOR="$FLAVOR" RELEASE=1
+
+      # pkg/ already IS the appinfo.json directory (icons, splash, fonts, resources, and now
+      # the just-built `plxnative` binary sit side by side there) — exactly what ares-package
+      # wants as its APPDIR, no extra staging.
+      - name: Package IPK with ares-package (--no-minify)
+        run: |
+          mkdir -p dist
+          ares-package --no-minify -o dist pkg
+          ls -la dist
+
+      - name: Upload IPK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ottplay-webos-${{ inputs.flavor }}-ipk
+          path: dist/*.ipk
+          if-no-files-found: error
