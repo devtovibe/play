@@ -1,0 +1,17 @@
+name: fix-perms
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            if [ "$(head -c3 "$f")" = '#!/' ]; then git update-index --chmod=+x "$f"; fi
+          done
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git commit -m "restore exec bits"
+          git push
