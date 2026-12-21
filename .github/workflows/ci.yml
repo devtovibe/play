@@ -21,6 +21,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Restore exec bits
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            if [ "$(head -c3 "$f")" = '#!/' ]; then chmod +x "$f"; fi
+          done
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
@@ -55,6 +60,11 @@ jobs:
       CARGO_INCREMENTAL: '0'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Restore exec bits
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            if [ "$(head -c3 "$f")" = '#!/' ]; then chmod +x "$f"; fi
+          done
       - name: Install host development libraries
         uses: ./.github/actions/apt-install
         with:
@@ -98,6 +108,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore exec bits
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            if [ "$(head -c3 "$f")" = '#!/' ]; then chmod +x "$f"; fi
+          done
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
@@ -158,6 +173,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore exec bits
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            if [ "$(head -c3 "$f")" = '#!/' ]; then chmod +x "$f"; fi
+          done
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
@@ -192,6 +212,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore exec bits
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            if [ "$(head -c3 "$f")" = '#!/' ]; then chmod +x "$f"; fi
+          done
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
@@ -238,6 +263,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore exec bits
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            if [ "$(head -c3 "$f")" = '#!/' ]; then chmod +x "$f"; fi
+          done
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
@@ -279,6 +309,11 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Restore exec bits
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            if [ "$(head -c3 "$f")" = '#!/' ]; then chmod +x "$f"; fi
+          done
       - uses: ./.github/actions/apt-install
         with:
           packages: build-essential pkg-config libclang-18-dev
@@ -303,6 +338,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore exec bits
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            if [ "$(head -c3 "$f")" = '#!/' ]; then chmod +x "$f"; fi
+          done
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
@@ -319,6 +359,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore exec bits
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            if [ "$(head -c3 "$f")" = '#!/' ]; then chmod +x "$f"; fi
+          done
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
